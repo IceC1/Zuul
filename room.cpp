@@ -1,31 +1,23 @@
 #include<iostream>
+#include<vector>
+#include<cstring>
 #include"room.h"
 
 using namespace std;
 
 Room::Room(char* t) {
   ti = t;
-  Room** a = new Room*[4];
-  for(i = 0; i < 4; i++) {
-    a[i] = nullptr;
-  }
-  adj = a;
+}
+
+Room::~Room() {
+  delete diradj;
 }
 
 char* Room::Print()const{
   cout << ti << endl;
   cout << "Exits: ";
-  if(adj[0] != nullptr) {
-    cout << "North";
-  }
-  if(adj[1] != nullptr) {
-    cout << ", East";
-  }
-  if(adj[2] != nullptr) {
-    cout << ", South";
-  }
-  if(adj[3] != nullptr) {
-    cout << ", West";
+  for (char* dir:diradj) {
+    cout << dir << " ";
   }
 }
 
@@ -33,11 +25,25 @@ char* Room::GetT()const{
   return ti;
 }
 
-void Room::SetA(Room* r, d) {
-  adj[d] = r;
+char* Room::OutE()const{
+  cout << "Exits: ";
+  for (dir:diradj) {
+    cout <<
+}
+  
+void Room::SetA(Room* r, char* d) {
+  adj.push_back(r);
+  diradj.push_back(d);
 }
 
-Room* Room::GetA()const{
-  return adj[d];
+Room* Room::GetA(char* dir)const{
+  auto it = find(diradj.begin(), diradj.end(), dir);
+  if (it != diradj.end()) {
+    int i = distance(diradj.begin(), it);
+  }
+  else {
+    return nullptr;
+  }
+  return adj[i];
 }
 
