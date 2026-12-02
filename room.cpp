@@ -1,45 +1,35 @@
 #include<iostream>
 #include<vector>
 #include<cstring>
+#include<algorithm>
 #include"room.h"
 
 using namespace std;
 
 Room::Room(char* t) {
-  ti = t;
+  strcpy(ti, t);
 }
 
-Room::~Room() {
-  delete diradj;
-}
-
-char* Room::Print()const{
+void Room::Print()const{
   cout << ti << endl;
   cout << "Exits: ";
   for (char* dir:diradj) {
     cout << dir << " ";
   }
 }
-
-char* Room::GetT()const{
-  return ti;
-}
-
-char* Room::OutE()const{
-  cout << "Exits: ";
-  for (dir:diradj) {
-    cout <<
-}
-  
+ 
 void Room::SetA(Room* r, char* d) {
+  char dir[10];
+  strcpy(dir, d);
   adj.push_back(r);
-  diradj.push_back(d);
+  diradj.push_back(dir);
 }
 
 Room* Room::GetA(char* dir)const{
+  int i = 0;
   auto it = find(diradj.begin(), diradj.end(), dir);
   if (it != diradj.end()) {
-    int i = distance(diradj.begin(), it);
+    i = distance(diradj.begin(), it);
   }
   else {
     return nullptr;

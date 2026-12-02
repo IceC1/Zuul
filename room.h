@@ -6,15 +6,13 @@ using namespace std;
 class Room {
  public:
   Room(char* t);
-  char* Print()const;
-  char* GetT()const;
-  char* OutE()const;
+  void Print()const;
   void SetA(Room* r, char* d);
-  char* GetA(char* dir)const;
+  Room* GetA(char* dir)const;
   
     
  private:
-  char* ti;
+  char ti[40];
   vector<Room*> adj;
   vector<char*> diradj;
 };

@@ -8,19 +8,33 @@ Text-based adventure game like Zuul.
 
 using namespace std;
 
-void main() {
+void init_rooms(vector<Room*> &rs, Room* &current) {
+  char titles[2][40] = {"room 1", "room 2"};
+  char dirv[2][40] = {"north", "south"};
+  char dirh[2][40] = {"east", "west"};
+  
+  for (int i = 0; i < 2; i++) {
+    rs.push_back(new Room(titles[i]));
+  }
+
+  rs[0]->SetA(rs[1], dirv[0]);
+  rs[1]->SetA(rs[0], dirv[1]);
+}
+
+int main() {
   vector<Room*> rs;
   Room* current;
+  Room* next;
   char in[10];
-  bool playing = true:
+  bool playing = true;
   
-    init_rooms(vector<Room*> &rs, Room* &current);
+  init_rooms(rs, current);
   
   while(playing) {
-    current.GetT();
+    current->Print();
     cin >> in;
 
-    next = current.GetA(in);
+    next = current->GetA(in);
     if(next != nullptr) {
       current = next;
     }
@@ -35,22 +49,5 @@ void main() {
 }
 
 
-void init_rooms(vector<Room*> &rs, Room* &current) {
-  r1n = new char[40];
-  strcpy(r1n, "room 1");
-  r1 = new Room(r1n);
-
-  r2n = new char[40];
-  strcpy(r2n, "room 1");
-  r2 = new Room(r2n);
-
-  r1d = new char[10];
-  strcpy(r1n, "north");
-  r1.SetA(r2, r1d);
-
-  r2d = new char[10];
-  strcpy(r1n, "south");
-  r2.SetA(r1, r2d);
-}
 
 
