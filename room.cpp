@@ -1,7 +1,6 @@
 #include<iostream>
 #include<vector>
 #include<cstring>
-#include<algorithm>
 #include"room.h"
 
 using namespace std;
@@ -16,24 +15,44 @@ void Room::Print()const{
   for (char* dir:diradj) {
     cout << dir << " ";
   }
+  cout << endl << "Input: ";
+  cout << "Items: ";
+  for (Item* item:items) {
+    cout << item->Name() << " ";
+  }
+  cout << endl << "Input: ";
 }
  
 void Room::SetA(Room* r, char* d) {
-  char dir[10];
-  strcpy(dir, d);
   adj.push_back(r);
-  diradj.push_back(dir);
+  diradj.push_back(d);
 }
 
 Room* Room::GetA(char* dir)const{
-  int i = 0;
-  auto it = find(diradj.begin(), diradj.end(), dir);
-  if (it != diradj.end()) {
-    i = distance(diradj.begin(), it);
+  for(int i = 0; i < diradj.size(); i++) {
+    if(!strcmp(diradj[i], dir)) {
+      return adj[i];
+    }
   }
-  else {
-    return nullptr;
-  }
-  return adj[i];
+  cout << "null";
+  return nullptr;
 }
 
+void Room::Place(item) {
+  items.push_back(item);
+}
+
+Item* Pick(item) {
+  Item* it;
+  for(int i = 0; i < items.size(); i++) {
+    if(!strcmp(ite, items[i]->Name())) {
+      it = items[i];
+      items.erase(items.begin() + i);
+      return it;
+    }
+  }
+  return nullptr;
+}
+
+
+      
