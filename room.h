@@ -1,4 +1,5 @@
 #include<vector>
+#include"item.h"
 
 using namespace std;
 
@@ -9,7 +10,7 @@ class Room {
   void SetA(Room* r, char* d);
   Room* GetA(char* dir)const;
   void Place(Item* item);
-  Item* Pick(Item* item);
+  Item* Pick(char* item);
   
     
  private:

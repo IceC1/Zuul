@@ -9,7 +9,10 @@ Text-based adventure game like Zuul.
 
 using namespace std;
 
-void init_rooms(vector<Room*> &rs, vector<Item*> &items, char dirv[][40], char dirh[][40]) {
+void init_rooms(vector<Room*> &rs) {
+  char dirv[2][40] = {"north", "south"};
+  char dirh[2][40] = {"east", "west"};
+
   char titles[][40] = {
     "room 1", 
     "room 2"
@@ -23,9 +26,11 @@ void init_rooms(vector<Room*> &rs, vector<Item*> &items, char dirv[][40], char d
   for (int i = 0; i < 2; i++) {
     rs.push_back(new Room(titles[i]));
   }
+  cout << dirv[0] << endl;
 
   rs[0]->Place(new Item(names[1]));
   rs[1]->Place(new Item(names[0]));
+
   rs[0]->SetA(rs[1], dirv[0]);
   rs[1]->SetA(rs[0], dirv[1]);
 }
@@ -37,11 +42,9 @@ int main() {
   Room* next;
   char in[10];
   bool playing = true;
-  char dirv[2][40] = {"north", "south"};
-  char dirh[2][40] = {"east", "west"};
   Item* item;
   
-  init_rooms(rs, inv, dirv, dirh);
+  init_rooms(rs);
   current = rs[0];
   
   while(playing) {
@@ -56,7 +59,7 @@ int main() {
       playing = false;
     }
     else if(!strcmp(in, "take")) {
-      cout << endl << "What are you picking up?: ";
+      cout << "What are you picking up?: ";
       cin >> in;
       item = current->Pick(in);
     }
@@ -64,7 +67,7 @@ int main() {
       cout << endl << "What are you placing?: ";
       cin >> in;
       for(int i = 0; i < inv.size(); i++) {
-	if(!strcmp(in, inv[i])) {
+	if(!strcmp(in, inv[i]->Name())) {
 	  item = inv[i];
 	  inv.erase(inv.begin() + i);
 	  current->Place(item);

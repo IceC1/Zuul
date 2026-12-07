@@ -38,14 +38,14 @@ Room* Room::GetA(char* dir)const{
   return nullptr;
 }
 
-void Room::Place(item) {
+void Room::Place(Item* item) {
   items.push_back(item);
 }
 
-Item* Pick(item) {
+Item* Room::Pick(char* item) {
   Item* it;
   for(int i = 0; i < items.size(); i++) {
-    if(!strcmp(ite, items[i]->Name())) {
+    if(!strcmp(item, items[i]->Name())) {
       it = items[i];
       items.erase(items.begin() + i);
       return it;
