@@ -8,7 +8,7 @@ class Room {
   Room(char* t);
   void Print()const;
   void SetA(Room* r, char* d);
-  Room* GetA(char* dir)const;
+  Room* GetA(char* dir);
   void Place(Item* item);
   Item* Pick(char* item);
   

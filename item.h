@@ -8,5 +8,5 @@ class Item {
   char* Name();
   
  private:
-  char* name;
+  char name[20];
 };

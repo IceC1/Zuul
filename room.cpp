@@ -15,7 +15,7 @@ void Room::Print()const{
   for (char* dir:diradj) {
     cout << dir << " ";
   }
-  cout << endl << "Input: ";
+  cout << endl;
   cout << "Items: ";
   for (Item* item:items) {
     cout << item->Name() << " ";
@@ -28,13 +28,25 @@ void Room::SetA(Room* r, char* d) {
   diradj.push_back(d);
 }
 
-Room* Room::GetA(char* dir)const{
+Room* Room::GetA(char* dir){
+  cout << "Exits: ";
+  for (char* dir:diradj) {
+    cout << dir << " ";
+  }
+  cout << endl;
+  
   for(int i = 0; i < diradj.size(); i++) {
     if(!strcmp(diradj[i], dir)) {
+      adj[i]->Print();
       return adj[i];
     }
   }
-  cout << "null";
+  cout << "Exits: ";
+  for (char* dir:diradj) {
+    cout << dir << " ";
+  }
+  cout << endl;
+  
   return nullptr;
 }
 
@@ -44,6 +56,12 @@ void Room::Place(Item* item) {
 
 Item* Room::Pick(char* item) {
   Item* it;
+  cout << "Exits: ";
+  for (char* dir:diradj) {
+    cout << dir << " ";
+  }
+  cout << endl;
+  
   for(int i = 0; i < items.size(); i++) {
     if(!strcmp(item, items[i]->Name())) {
       it = items[i];

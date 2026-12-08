@@ -26,11 +26,11 @@ void init_rooms(vector<Room*> &rs) {
   for (int i = 0; i < 2; i++) {
     rs.push_back(new Room(titles[i]));
   }
-  cout << dirv[0] << endl;
+
+  
 
   rs[0]->Place(new Item(names[1]));
   rs[1]->Place(new Item(names[0]));
-
   rs[0]->SetA(rs[1], dirv[0]);
   rs[1]->SetA(rs[0], dirv[1]);
 }
@@ -40,7 +40,7 @@ int main() {
   vector<Item*> inv;
   Room* current;
   Room* next;
-  char in[10];
+  char in[20];
   bool playing = true;
   Item* item;
   
@@ -49,8 +49,7 @@ int main() {
   
   while(playing) {
     current->Print();
-    cin >> in;
-
+    cin.getline(in, 20);
     next = current->GetA(in);
     if(next != nullptr) {
       current = next;
@@ -60,12 +59,13 @@ int main() {
     }
     else if(!strcmp(in, "take")) {
       cout << "What are you picking up?: ";
-      cin >> in;
+      cin.getline(in, 20);
       item = current->Pick(in);
+      inv.push_back(item);
     }
     else if(!strcmp(in, "place")) {
       cout << endl << "What are you placing?: ";
-      cin >> in;
+      cin.getline(in, 20);
       for(int i = 0; i < inv.size(); i++) {
 	if(!strcmp(in, inv[i]->Name())) {
 	  item = inv[i];
@@ -75,13 +75,15 @@ int main() {
       }
     }
     else if(!strcmp(in, "inv")) {
-      for(Item* item:inv) {
-	cout << item->Name() << endl;
+      if(inv.size() > 0) {
+	cout << "Inventory: ";
+	for(Item* item:inv) {
+	  cout << item->Name() << " " << endl;
+	}
+      }
+      else {
+	cout << "empty";
       }
     }
   }
 }
-
-
-
-
