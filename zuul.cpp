@@ -9,10 +9,8 @@ Text-based adventure game like Zuul.
 
 using namespace std;
 
-void init_rooms(vector<Room*> &rs) {
-  char dirv[2][40] = {"north", "south"};
-  char dirh[2][40] = {"east", "west"};
-
+void init_rooms(vector<Room*> &rs, char dirv[2][40], char dirh[2][40]) {
+  
   char titles[][40] = {
     "room 1", 
     "room 2"
@@ -27,12 +25,11 @@ void init_rooms(vector<Room*> &rs) {
     rs.push_back(new Room(titles[i]));
   }
 
-  
 
-  rs[0]->Place(new Item(names[1]));
-  rs[1]->Place(new Item(names[0]));
   rs[0]->SetA(rs[1], dirv[0]);
   rs[1]->SetA(rs[0], dirv[1]);
+  rs[0]->Place(new Item(names[1]));
+  rs[1]->Place(new Item(names[0]));
 }
 
 int main() {
@@ -43,13 +40,17 @@ int main() {
   char in[20];
   bool playing = true;
   Item* item;
-  
-  init_rooms(rs);
+  char dirv[2][40] = {"north", "south"};
+  char dirh[2][40] = {"east", "west"};
+
+  init_rooms(rs, dirv, dirh);
   current = rs[0];
   
   while(playing) {
     current->Print();
-    cin.getline(in, 20);
+    cout << "Input(|direction|, take, place, inv, quit): ";
+    cin >> in;
+    cin.ignore();
     next = current->GetA(in);
     if(next != nullptr) {
       current = next;
@@ -75,15 +76,13 @@ int main() {
       }
     }
     else if(!strcmp(in, "inv")) {
-      if(inv.size() > 0) {
-	cout << "Inventory: ";
-	for(Item* item:inv) {
-	  cout << item->Name() << " " << endl;
-	}
+      cout << "Inventory: ";
+      for(Item* item:inv) {
+	cout << item->Name() << " ";
       }
-      else {
-	cout << "empty";
-      }
+      cout << endl;
     }
+      
   }
 }
+

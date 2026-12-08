@@ -20,7 +20,6 @@ void Room::Print()const{
   for (Item* item:items) {
     cout << item->Name() << " ";
   }
-  cout << endl << "Input: ";
 }
  
 void Room::SetA(Room* r, char* d) {
@@ -29,24 +28,12 @@ void Room::SetA(Room* r, char* d) {
 }
 
 Room* Room::GetA(char* dir){
-  cout << "Exits: ";
-  for (char* dir:diradj) {
-    cout << dir << " ";
-  }
-  cout << endl;
-  
+
   for(int i = 0; i < diradj.size(); i++) {
     if(!strcmp(diradj[i], dir)) {
-      adj[i]->Print();
       return adj[i];
     }
   }
-  cout << "Exits: ";
-  for (char* dir:diradj) {
-    cout << dir << " ";
-  }
-  cout << endl;
-  
   return nullptr;
 }
 
