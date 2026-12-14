@@ -11,24 +11,24 @@ using namespace std;
 
 void init_rooms(vector<Room*> &rs, char dirv[2][40], char dirh[2][40]) {
   
-  char titles[][40] = {
-    "You find yourself in the atrium of a library, the walls covered in shelves upon shelves reaching towards the sky. You gaze up at the stained glass dome portraying the founding of the library of tsinderoth, glowing with ineffable beauty.(0)",
-    "(1)"
-    "2",
-    "room 3",
-    "room 4",
-    "room 5",
-    "room 6",
+  char titles[][100] = {
+    "You find yourself in the atrium of a library, the walls covered in shelves upon shelves reaching towards the sky. You gaze up at the stained glass dome portraying the founding of the library, glowing with ineffable beauty.(0)",
+    "You find yourself in the (1)"
+    "You find yourself in the (2)",
+    "3",
+    "You walk into the historical section of the library with a breathtakingly ornamented timeline of the world on the ceiling, spanning the length of the room. The shelves around you are sectioned by area and era and the shelves hold many original texts, scrolls, and tablets. (4)",
+    "5",
+    "You (6)",
     " 7",
     "You walk into (8)",
     "9",
-    "10",
-    "11",
-    "12",
-    "13",
-    "14",
-    "15",
-    "16"
+    "You find yourself in the library's display room with all manner of rare tomes and exotic items in the 10",
+    "(11)",
+    "You find yourself in the library's coatroom with garments from every corner of the world hanging from the walls and every manner of odd curiosities lining the cubbies. (12)",
+    "You find yourself in the entrance to the library with graceful arches outlining a massive door and a myriad of carvings inlaid into the marbled walls. (13)",
+    "You find yourself on the apex of the skylight the image in the glass beneath your feet distorted from the other side but still beautiful.(14)",
+    "You find yourself on the balcony of the library overlooking a glittering ocean. (15)",
+    "You find yourself in the storeroom of the library, towering stacks of books looming over you and the more delicate and precious literature kept safely aside. (16)"
   };
   
   char names[][20] = {
